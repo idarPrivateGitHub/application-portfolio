@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { languages, messages, type Locale } from "@/lib/i18n";
+import { dashboardMessages } from "@/lib/documents";
+import DocumentDashboard from "@/components/document-dashboard";
 
-type Step = "welcome" | "language" | "invitation";
-const steps: Step[] = ["welcome", "language", "invitation"];
+type Step = "welcome" | "language" | "invitation" | "documents";
+const steps: Step[] = ["welcome", "language", "invitation", "documents"];
 
 export default function Onboarding() {
   const [step, setStep] = useState<Step>("welcome");
@@ -12,6 +14,7 @@ export default function Onboarding() {
   const [christmasMode, setChristmasMode] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const copy = messages[locale];
+  const dashboardCopy = dashboardMessages[locale];
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -48,14 +51,14 @@ export default function Onboarding() {
 
       <main className="onboarding-main">
         <div className="ambient-orbit" aria-hidden="true" />
-        <section className={`onboarding-panel ${step === "language" ? "language-panel" : ""}`} aria-labelledby="screen-title">
+        <section className={`onboarding-panel ${step === "language" ? "language-panel" : ""} ${step === "documents" ? "dashboard-panel" : ""}`} aria-labelledby="screen-title">
           <div key={step} className="screen-content">
             <p className="eyebrow">{copy.eyebrow}</p>
             <h1 id="screen-title" ref={heading} tabIndex={-1}>
-              {step === "welcome" ? copy.welcome : step === "language" ? copy.languageTitle : copy.accessTitle}
+              {step === "welcome" ? copy.welcome : step === "language" ? copy.languageTitle : step === "documents" ? dashboardCopy.title : copy.accessTitle}
             </h1>
             <p className="introduction">
-              {step === "welcome" ? copy.introduction : step === "language" ? copy.languageDescription : copy.accessDescription}
+              {step === "welcome" ? copy.introduction : step === "language" ? copy.languageDescription : step === "documents" ? dashboardCopy.description : copy.accessDescription}
             </p>
 
             {step === "welcome" && (
@@ -91,7 +94,19 @@ export default function Onboarding() {
             {step === "invitation" && (
               <>
                 <p className="preview-notice">{copy.previewNotice}</p>
+                <button type="button" className="primary-button dashboard-preview-button" onClick={() => setStep("documents")}>
+                  {dashboardCopy.openDashboard}<span aria-hidden="true">↗</span>
+                </button>
                 <button className="text-button" onClick={() => setStep("language")}>← {copy.changeLanguage}</button>
+              </>
+            )}
+            {step === "documents" && (
+              <>
+                <DocumentDashboard locale={locale} />
+                <div className="dashboard-navigation">
+                  <button type="button" className="text-button" onClick={() => setStep("invitation")}>← {copy.back}</button>
+                  <button type="button" className="text-button" onClick={() => setStep("language")}>{copy.changeLanguage}</button>
+                </div>
               </>
             )}
           </div>
@@ -102,7 +117,7 @@ export default function Onboarding() {
         <ol className="step-indicator" aria-label={copy.brand}>
           {steps.map((item, index) => (
             <li key={item} aria-current={step === item ? "step" : undefined} className={step === item ? "current-step" : ""}>
-              <span className="step-dot" aria-hidden="true" />{copy.steps[index]}
+              <span className="step-dot" aria-hidden="true" />{item === "documents" ? dashboardCopy.step : copy.steps[index]}
             </li>
           ))}
         </ol>

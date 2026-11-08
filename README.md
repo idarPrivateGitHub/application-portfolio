@@ -34,6 +34,8 @@ npm start
 - `src/app/globals.css`: global styles and Tailwind setup.
 - `src/components/onboarding.tsx`: welcome and language selection flow.
 - `src/lib/i18n.ts`: typed interface translations for five languages.
+- `src/components/document-dashboard.tsx`: document category selection and bundle preview.
+- `src/lib/documents.ts`: typed document categories and dashboard translations.
 - `public/`: public assets only.
 
 ## Implementation status
@@ -42,6 +44,11 @@ The welcome experience and animated five-language selection (German, English,
 Italian, Russian, Serbian) are implemented. Choosing a language translates the
 interface and leads to an explicitly labeled preview screen.
 Invitation access and protected document downloads are not implemented yet.
+An explicitly labeled dashboard preview is accessible from the invitation
+placeholder. It includes CV, diploma, transcript, and work reference cards.
+Selecting a card displays its unavailable-file state; individual PDF downloads
+and combined PDF/ZIP downloads are disabled. No document URLs or sample personal
+files are included. The interface language does not imply document translation.
 Translations are initial drafts for review before launch.
 
 Animations respect reduced-motion settings. Language choices are keyboard
