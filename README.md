@@ -47,6 +47,12 @@ Translations are initial drafts for review before launch.
 Animations respect reduced-motion settings. Language choices are keyboard
 accessible, and screen transitions move focus to the new heading.
 
+The content panel is centered with left-aligned text. The Christmas-tree button
+in the header switches between the default warm palette and a muted wine,
+reddish-brown, and cream palette. It is keyboard accessible and its label is
+translated in all five languages. The theme stays selected while navigating
+the onboarding screens; refreshing resets it to the default palette.
+
 On Windows PowerShell, use `npm.cmd` instead of `npm` if script execution is
 blocked, for example `npm.cmd ci` and `npm.cmd run dev`.
 

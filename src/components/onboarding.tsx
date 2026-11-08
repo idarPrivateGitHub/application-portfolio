@@ -9,6 +9,7 @@ const steps: Step[] = ["welcome", "language", "invitation"];
 export default function Onboarding() {
   const [step, setStep] = useState<Step>("welcome");
   const [locale, setLocale] = useState<Locale>("en");
+  const [christmasMode, setChristmasMode] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const copy = messages[locale];
 
@@ -21,10 +22,28 @@ export default function Onboarding() {
   }, [step]);
 
   return (
-    <div className="portfolio-shell">
+    <div className="portfolio-shell" data-theme={christmasMode ? "christmas" : "classic"}>
       <header className="portfolio-header">
         <span className="brand"><span className="brand-mark" aria-hidden="true">ap.</span>{copy.brand}</span>
-        <span className="header-note" aria-hidden="true">{locale.toUpperCase()}</span>
+        <div className="header-controls">
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={copy.christmasMode}
+            aria-pressed={christmasMode}
+            title={copy.christmasMode}
+            onClick={() => setChristmasMode((enabled) => !enabled)}
+          >
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+              <path d="m16 3 1.2 2.4 2.7.4-2 1.9.5 2.7L16 9.1l-2.4 1.3.5-2.7-2-1.9 2.7-.4Z" className="tree-star" />
+              <path d="m16 10 6 7h-3l6 7H7l6-7h-3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d="M16 24v5m-3 0h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              <circle cx="14" cy="19" r="1" fill="currentColor" />
+              <circle cx="18" cy="22" r="1" fill="currentColor" />
+            </svg>
+          </button>
+          <span className="header-note" aria-hidden="true">{locale.toUpperCase()}</span>
+        </div>
       </header>
 
       <main className="onboarding-main">

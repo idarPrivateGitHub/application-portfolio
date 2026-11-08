@@ -10,6 +10,7 @@ export type Locale = (typeof languages)[number]["code"];
 
 type Copy = {
   brand: string;
+  christmasMode: string;
   eyebrow: string;
   welcome: string;
   introduction: string;
@@ -28,6 +29,7 @@ type Copy = {
 export const messages: Record<Locale, Copy> = {
   en: {
     brand: "Application portfolio",
+    christmasMode: "Christmas mode",
     eyebrow: "A different kind of introduction",
     welcome: "Good things begin\nwith a conversation.",
     introduction: "Welcome to my application portfolio. Get to know the person behind the experience, one step at a time.",
@@ -44,6 +46,7 @@ export const messages: Record<Locale, Copy> = {
   },
   de: {
     brand: "Bewerbungsportfolio",
+    christmasMode: "Weihnachtsmodus",
     eyebrow: "Eine etwas andere Vorstellung",
     welcome: "Gute Dinge beginnen\nmit einem Gespräch.",
     introduction: "Willkommen in meinem Bewerbungsportfolio. Lernen Sie die Person hinter den Erfahrungen kennen, Schritt für Schritt.",
@@ -60,6 +63,7 @@ export const messages: Record<Locale, Copy> = {
   },
   it: {
     brand: "Portfolio di candidatura",
+    christmasMode: "Modalità natalizia",
     eyebrow: "Un modo diverso di presentarsi",
     welcome: "Le cose belle iniziano\ncon una conversazione.",
     introduction: "Benvenuti nel mio portfolio di candidatura. Scoprite la persona dietro le esperienze, un passo alla volta.",
@@ -76,6 +80,7 @@ export const messages: Record<Locale, Copy> = {
   },
   ru: {
     brand: "Портфолио кандидата",
+    christmasMode: "Рождественский режим",
     eyebrow: "Знакомство в новом формате",
     welcome: "Всё хорошее начинается\nс разговора.",
     introduction: "Добро пожаловать в моё портфолио. Познакомьтесь с человеком, который стоит за этим опытом, шаг за шагом.",
@@ -92,6 +97,7 @@ export const messages: Record<Locale, Copy> = {
   },
   sr: {
     brand: "Portfolio za prijavu",
+    christmasMode: "Božićni režim",
     eyebrow: "Drugačiji način predstavljanja",
     welcome: "Dobre stvari počinju\nrazgovorom.",
     introduction: "Dobro došli u moj portfolio za prijavu. Upoznajte osobu iza iskustva, korak po korak.",
