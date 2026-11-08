@@ -32,14 +32,26 @@ npm start
 - `src/app/page.tsx`: homepage.
 - `src/app/layout.tsx`: shared layout and metadata.
 - `src/app/globals.css`: global styles and Tailwind setup.
+- `src/components/onboarding.tsx`: welcome and language selection flow.
+- `src/lib/i18n.ts`: typed interface translations for five languages.
 - `public/`: public assets only.
 
 ## Implementation status
 
-This is the initial application scaffold, not a finished portfolio.
-The welcome experience, five-language selection (German, English, Italian,
-Russian, Serbian), invitation access, and protected document downloads are
-planned but not implemented.
+The welcome experience and animated five-language selection (German, English,
+Italian, Russian, Serbian) are implemented. Choosing a language translates the
+interface and leads to an explicitly labeled preview screen.
+Invitation access and protected document downloads are not implemented yet.
+Translations are initial drafts for review before launch.
+
+Animations respect reduced-motion settings. Language choices are keyboard
+accessible, and screen transitions move focus to the new heading.
+
+On Windows PowerShell, use `npm.cmd` instead of `npm` if script execution is
+blocked, for example `npm.cmd ci` and `npm.cmd run dev`.
+
+The complete technology guide and architecture diagram will be prepared after
+the website implementation is finished.
 
 Do not put CVs, diplomas, transcripts, references, or credentials in this
 repository or in `public/`. A private GitHub repository does not make deployed
