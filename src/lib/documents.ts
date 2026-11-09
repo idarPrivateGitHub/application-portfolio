@@ -11,9 +11,8 @@ type DocumentCopy = {
 type DashboardCopy = {
   title: string;
   description: string;
-  openDashboard: string;
   step: string;
-  preview: string;
+  dashboardLabel: string;
   unavailable: string;
   download: string;
   collection: string;
@@ -28,9 +27,8 @@ export const dashboardMessages: Record<Locale, DashboardCopy> = {
   en: {
     title: "The story, on paper.",
     description: "Explore my experience, education, and professional references.",
-    openDashboard: "Explore dashboard preview",
     step: "Documents",
-    preview: "Dashboard preview",
+    dashboardLabel: "Document dashboard",
     unavailable: "No file has been uploaded. Viewing and downloading will become available after private invitation access is implemented.",
     download: "Download PDF",
     collection: "The complete application.",
@@ -48,9 +46,8 @@ export const dashboardMessages: Record<Locale, DashboardCopy> = {
   de: {
     title: "Meine Geschichte, auf Papier.",
     description: "Entdecken Sie meine Erfahrung, Ausbildung und beruflichen Referenzen.",
-    openDashboard: "Dokumentenübersicht ansehen",
     step: "Dokumente",
-    preview: "Vorschau der Dokumentenübersicht",
+    dashboardLabel: "Dokumentenübersicht",
     unavailable: "Es wurde noch keine Datei hochgeladen. Ansicht und Download werden nach der Umsetzung des privaten Einladungszugangs verfügbar.",
     download: "PDF herunterladen",
     collection: "Die vollständige Bewerbung.",
@@ -68,9 +65,8 @@ export const dashboardMessages: Record<Locale, DashboardCopy> = {
   it: {
     title: "La mia storia, su carta.",
     description: "Scoprite le mie esperienze, la formazione e le referenze professionali.",
-    openDashboard: "Esplora l'anteprima dei documenti",
     step: "Documenti",
-    preview: "Anteprima dei documenti",
+    dashboardLabel: "Documenti",
     unavailable: "Nessun file è stato caricato. La visualizzazione e il download saranno disponibili dopo l'implementazione dell'accesso privato su invito.",
     download: "Scarica PDF",
     collection: "La candidatura completa.",
@@ -88,9 +84,8 @@ export const dashboardMessages: Record<Locale, DashboardCopy> = {
   ru: {
     title: "Моя история на бумаге.",
     description: "Узнайте о моём опыте, образовании и профессиональных рекомендациях.",
-    openDashboard: "Посмотреть раздел документов",
     step: "Документы",
-    preview: "Предварительный просмотр раздела",
+    dashboardLabel: "Раздел документов",
     unavailable: "Файлы ещё не загружены. Просмотр и скачивание станут доступны после реализации закрытого доступа по приглашению.",
     download: "Скачать PDF",
     collection: "Полный пакет документов.",
@@ -108,9 +103,8 @@ export const dashboardMessages: Record<Locale, DashboardCopy> = {
   sr: {
     title: "Moja priča, na papiru.",
     description: "Istražite moje iskustvo, obrazovanje i profesionalne preporuke.",
-    openDashboard: "Pogledajte pregled dokumenata",
     step: "Dokumenti",
-    preview: "Pregled kontrolne table",
+    dashboardLabel: "Dokumenti",
     unavailable: "Nijedna datoteka još nije otpremljena. Pregled i preuzimanje biće dostupni nakon uvođenja privatnog pristupa putem pozivnice.",
     download: "Preuzmi PDF",
     collection: "Kompletna prijava.",

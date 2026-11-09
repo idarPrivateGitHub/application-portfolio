@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import { languages, messages, type Locale } from "@/lib/i18n";
 import { dashboardMessages } from "@/lib/documents";
 import DocumentDashboard from "@/components/document-dashboard";
@@ -8,10 +9,27 @@ import DocumentDashboard from "@/components/document-dashboard";
 type Step = "welcome" | "language" | "invitation" | "documents";
 const steps: Step[] = ["welcome", "language", "invitation", "documents"];
 
-export default function Onboarding() {
-  const [step, setStep] = useState<Step>("welcome");
+export default function Onboarding({
+  initiallyAuthorized,
+  hasSessionCookie = false,
+  accessUnavailable = false,
+}: {
+  initiallyAuthorized: boolean;
+  hasSessionCookie?: boolean;
+  accessUnavailable?: boolean;
+}) {
+  const [authorized, setAuthorized] = useState(initiallyAuthorized);
+  const [step, setStep] = useState<Step>(
+    initiallyAuthorized ? "documents" : hasSessionCookie ? "invitation" : "welcome",
+  );
   const [locale, setLocale] = useState<Locale>("en");
   const [christmasMode, setChristmasMode] = useState(false);
+  const [invitationCode, setInvitationCode] = useState("");
+  const [accessError, setAccessError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [sessionExpired, setSessionExpired] = useState(
+    hasSessionCookie && !initiallyAuthorized && !accessUnavailable,
+  );
   const heading = useRef<HTMLHeadingElement>(null);
   const copy = messages[locale];
   const dashboardCopy = dashboardMessages[locale];
@@ -23,6 +41,60 @@ export default function Onboarding() {
   useEffect(() => {
     if (step !== "welcome") heading.current?.focus();
   }, [step]);
+
+  async function redeemInvitation(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setAccessError("");
+
+    try {
+      const response = await fetch("/api/access/redeem", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: invitationCode.trim() }),
+      });
+      const result: { error?: string } = await response.json();
+
+      if (!response.ok) {
+        setAccessError(
+          result.error === "too_many_attempts"
+            ? copy.tooManyAttempts
+            : result.error === "access_unavailable"
+              ? copy.accessUnavailable
+              : copy.invalidInvitation,
+        );
+        return;
+      }
+
+      setInvitationCode("");
+      setSessionExpired(false);
+      setAuthorized(true);
+      setStep("documents");
+    } catch {
+      setAccessError(copy.accessUnavailable);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function signOut() {
+    setSubmitting(true);
+    setAccessError("");
+
+    try {
+      const response = await fetch("/api/access/logout", { method: "POST" });
+      if (!response.ok) {
+        setAccessError(copy.accessUnavailable);
+        return;
+      }
+      setAuthorized(false);
+      setStep("invitation");
+    } catch {
+      setAccessError(copy.accessUnavailable);
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div className="portfolio-shell" data-theme={christmasMode ? "christmas" : "classic"}>
@@ -77,7 +149,7 @@ export default function Onboarding() {
                       lang={language.code}
                       onClick={() => {
                         setLocale(language.code);
-                        setStep("invitation");
+                        setStep(authorized ? "documents" : "invitation");
                       }}
                     >
                       <span className="language-code" aria-hidden="true">{language.code.toUpperCase()}</span>
@@ -93,19 +165,45 @@ export default function Onboarding() {
 
             {step === "invitation" && (
               <>
-                <p className="preview-notice">{copy.previewNotice}</p>
-                <button type="button" className="primary-button dashboard-preview-button" onClick={() => setStep("documents")}>
-                  {dashboardCopy.openDashboard}<span aria-hidden="true">↗</span>
-                </button>
+                <form className="invitation-form" onSubmit={redeemInvitation}>
+                  <label htmlFor="invitation-code">{copy.invitationLabel}</label>
+                  {sessionExpired && <p className="access-error" role="status">{copy.sessionExpired}</p>}
+                  {accessUnavailable && <p className="access-error" role="alert">{copy.accessUnavailable}</p>}
+                  <input
+                    id="invitation-code"
+                    name="code"
+                    type="text"
+                    autoComplete="one-time-code"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    maxLength={43}
+                    required
+                    value={invitationCode}
+                    onChange={(event) => setInvitationCode(event.target.value)}
+                    placeholder={copy.invitationPlaceholder}
+                    aria-describedby={accessError ? "invitation-error" : undefined}
+                    disabled={submitting || accessUnavailable}
+                  />
+                  {accessError && <p id="invitation-error" className="access-error" role="alert">{accessError}</p>}
+                  <button type="submit" className="primary-button" disabled={submitting || accessUnavailable}>
+                    {submitting ? copy.invitationSubmitting : copy.invitationSubmit}<span aria-hidden="true">↗</span>
+                  </button>
+                </form>
                 <button className="text-button" onClick={() => setStep("language")}>← {copy.changeLanguage}</button>
               </>
             )}
             {step === "documents" && (
               <>
                 <DocumentDashboard locale={locale} />
+                {accessError && <p className="access-error" role="alert">{accessError}</p>}
                 <div className="dashboard-navigation">
                   <button type="button" className="text-button" onClick={() => setStep("invitation")}>← {copy.back}</button>
                   <button type="button" className="text-button" onClick={() => setStep("language")}>{copy.changeLanguage}</button>
+                  {authorized && (
+                    <button type="button" className="text-button" onClick={signOut} disabled={submitting}>
+                      {submitting ? copy.signingOut : copy.signOut}
+                    </button>
+                  )}
                 </div>
               </>
             )}

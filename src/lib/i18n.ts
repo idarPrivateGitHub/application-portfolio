@@ -20,7 +20,16 @@ type Copy = {
   back: string;
   accessTitle: string;
   accessDescription: string;
-  previewNotice: string;
+  invitationLabel: string;
+  invitationPlaceholder: string;
+  invitationSubmit: string;
+  invitationSubmitting: string;
+  invalidInvitation: string;
+  accessUnavailable: string;
+  tooManyAttempts: string;
+  sessionExpired: string;
+  signOut: string;
+  signingOut: string;
   changeLanguage: string;
   steps: readonly [string, string, string];
   footer: string;
@@ -38,8 +47,17 @@ export const messages: Record<Locale, Copy> = {
     languageDescription: "Choose the language you feel most comfortable with.",
     back: "Back",
     accessTitle: "A personal introduction.",
-    accessDescription: "This space will bring together my CV, diploma, transcript of records, and work references.",
-    previewNotice: "Preview in progress. Invitation access and document downloads are not available yet. No personal documents are published.",
+    accessDescription: "Enter the one-time invitation code shared with you to continue to my application documents.",
+    invitationLabel: "Invitation code",
+    invitationPlaceholder: "Paste your invitation code",
+    invitationSubmit: "Continue securely",
+    invitationSubmitting: "Checking code…",
+    invalidInvitation: "That code is invalid, expired, already used, or revoked. Please check it or request a new invitation.",
+    accessUnavailable: "Private access is temporarily unavailable. Please try again later.",
+    tooManyAttempts: "Too many attempts. Please wait 15 minutes before trying again.",
+    sessionExpired: "Your session has expired or been revoked. Request a new invitation code to continue.",
+    signOut: "Sign out",
+    signingOut: "Signing out…",
     changeLanguage: "Change language",
     steps: ["Welcome", "Language", "Invitation"],
     footer: "Thoughtfully presented. One step at a time.",
@@ -55,8 +73,17 @@ export const messages: Record<Locale, Copy> = {
     languageDescription: "Wählen Sie die Sprache, in der Sie sich am wohlsten fühlen.",
     back: "Zurück",
     accessTitle: "Eine persönliche Vorstellung.",
-    accessDescription: "Hier werden mein Lebenslauf, mein Abschlusszeugnis, meine Notenübersicht und meine Arbeitszeugnisse zusammenkommen.",
-    previewNotice: "Vorschau in Arbeit. Einladungszugang und Dokumentdownloads sind noch nicht verfügbar. Es sind keine persönlichen Dokumente veröffentlicht.",
+    accessDescription: "Geben Sie den einmaligen Einladungscode ein, den Sie erhalten haben, um meine Bewerbungsunterlagen aufzurufen.",
+    invitationLabel: "Einladungscode",
+    invitationPlaceholder: "Einladungscode einfügen",
+    invitationSubmit: "Sicher fortfahren",
+    invitationSubmitting: "Code wird geprüft …",
+    invalidInvitation: "Der Code ist ungültig, abgelaufen, bereits verwendet oder widerrufen. Bitte prüfen Sie ihn oder bitten Sie um eine neue Einladung.",
+    accessUnavailable: "Der private Zugang ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    tooManyAttempts: "Zu viele Versuche. Bitte warten Sie 15 Minuten, bevor Sie es erneut versuchen.",
+    sessionExpired: "Ihre Sitzung ist abgelaufen oder wurde widerrufen. Bitte fordern Sie einen neuen Einladungscode an.",
+    signOut: "Abmelden",
+    signingOut: "Abmeldung …",
     changeLanguage: "Sprache ändern",
     steps: ["Willkommen", "Sprache", "Einladung"],
     footer: "Mit Sorgfalt gestaltet. Schritt für Schritt.",
@@ -72,8 +99,17 @@ export const messages: Record<Locale, Copy> = {
     languageDescription: "Scegliete la lingua con cui vi sentite più a vostro agio.",
     back: "Indietro",
     accessTitle: "Una presentazione personale.",
-    accessDescription: "Questo spazio raccoglierà il mio CV, il diploma, il certificato degli esami e le referenze lavorative.",
-    previewNotice: "Anteprima in preparazione. L'accesso su invito e il download dei documenti non sono ancora disponibili. Nessun documento personale è pubblicato.",
+    accessDescription: "Inserite il codice monouso dell'invito ricevuto per accedere ai documenti della candidatura.",
+    invitationLabel: "Codice d'invito",
+    invitationPlaceholder: "Incollate il codice d'invito",
+    invitationSubmit: "Continua in sicurezza",
+    invitationSubmitting: "Verifica del codice…",
+    invalidInvitation: "Il codice non è valido, è scaduto, è già stato usato o è stato revocato. Controllatelo o chiedete un nuovo invito.",
+    accessUnavailable: "L'accesso privato non è temporaneamente disponibile. Riprova più tardi.",
+    tooManyAttempts: "Troppi tentativi. Attendi 15 minuti prima di riprovare.",
+    sessionExpired: "La sessione è scaduta o è stata revocata. Richiedi un nuovo codice d'invito per continuare.",
+    signOut: "Esci",
+    signingOut: "Disconnessione…",
     changeLanguage: "Cambia lingua",
     steps: ["Benvenuti", "Lingua", "Invito"],
     footer: "Presentato con cura. Un passo alla volta.",
@@ -89,8 +125,17 @@ export const messages: Record<Locale, Copy> = {
     languageDescription: "Выберите язык, на котором вам удобнее общаться.",
     back: "Назад",
     accessTitle: "Личное знакомство.",
-    accessDescription: "Здесь будут собраны моё резюме, диплом, выписка с оценками и рекомендации с мест работы.",
-    previewNotice: "Предварительная версия в разработке. Доступ по приглашению и скачивание документов пока недоступны. Личные документы не опубликованы.",
+    accessDescription: "Введите одноразовый код приглашения, который вам отправили, чтобы открыть документы моей заявки.",
+    invitationLabel: "Код приглашения",
+    invitationPlaceholder: "Вставьте код приглашения",
+    invitationSubmit: "Продолжить безопасно",
+    invitationSubmitting: "Проверка кода…",
+    invalidInvitation: "Код недействителен, истёк, уже использован или отозван. Проверьте его или запросите новое приглашение.",
+    accessUnavailable: "Закрытый доступ временно недоступен. Попробуйте позже.",
+    tooManyAttempts: "Слишком много попыток. Подождите 15 минут и попробуйте снова.",
+    sessionExpired: "Срок действия сеанса истёк или он был отозван. Запросите новый код приглашения.",
+    signOut: "Выйти",
+    signingOut: "Выполняется выход…",
     changeLanguage: "Изменить язык",
     steps: ["Приветствие", "Язык", "Приглашение"],
     footer: "Продумано до мелочей. Шаг за шагом.",
@@ -106,8 +151,17 @@ export const messages: Record<Locale, Copy> = {
     languageDescription: "Izaberite jezik koji vam najviše odgovara.",
     back: "Nazad",
     accessTitle: "Lično predstavljanje.",
-    accessDescription: "Ovde će biti objedinjeni moj CV, diploma, prepis ocena i preporuke sa prethodnih radnih mesta.",
-    previewNotice: "Pregled je u pripremi. Pristup putem pozivnice i preuzimanje dokumenata još nisu dostupni. Lični dokumenti nisu objavljeni.",
+    accessDescription: "Unesite jednokratni kod pozivnice koji ste dobili da biste pristupili dokumentima moje prijave.",
+    invitationLabel: "Kod pozivnice",
+    invitationPlaceholder: "Nalepite kod pozivnice",
+    invitationSubmit: "Nastavite bezbedno",
+    invitationSubmitting: "Provera koda…",
+    invalidInvitation: "Kod nije važeći, istekao je, već je iskorišćen ili je opozvan. Proverite ga ili zatražite novu pozivnicu.",
+    accessUnavailable: "Privatni pristup trenutno nije dostupan. Pokušajte ponovo kasnije.",
+    tooManyAttempts: "Previše pokušaja. Sačekajte 15 minuta pre ponovnog pokušaja.",
+    sessionExpired: "Sesija je istekla ili je opozvana. Zatražite novi kod pozivnice da biste nastavili.",
+    signOut: "Odjavite se",
+    signingOut: "Odjavljivanje…",
     changeLanguage: "Promeni jezik",
     steps: ["Dobrodošlica", "Jezik", "Pozivnica"],
     footer: "Pažljivo predstavljeno. Korak po korak.",

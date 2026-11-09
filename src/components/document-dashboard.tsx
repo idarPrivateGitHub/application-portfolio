@@ -15,7 +15,7 @@ export default function DocumentDashboard({ locale }: { locale: Locale }) {
 
   return (
     <div className="document-dashboard">
-      <p className="dashboard-badge">{copy.preview}</p>
+      <p className="dashboard-badge">{copy.dashboardLabel}</p>
       <div className="document-grid">
         {documentIds.map((id, index) => (
           <button
