@@ -28,7 +28,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
 button { cursor: pointer; font: inherit; }
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { background: var(--selection); color: var(--foreground); }
 
 .portfolio-shell[data-theme="christmas"] {
@@ -116,7 +116,9 @@ h1:focus { outline: none; }
 .document-collection { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 26px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
 .document-collection .eyebrow { color: var(--accent); margin-bottom: 12px; }
 .collection-actions { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
-.download-button { min-height: 44px; padding: 12px 18px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--muted); background: var(--surface); }
+.download-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 18px; border: 1px solid var(--accent); border-radius: 4px; font-size: 13px; color: var(--accent); background: var(--surface); text-decoration: none; }
+.download-button:hover { background: var(--surface-hover); }
+.document-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .download-button:disabled { cursor: not-allowed; }
 .document-detail .download-button { margin-top: 18px; }
 .document-language-notice { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 20px 0 0; max-width: 650px; }

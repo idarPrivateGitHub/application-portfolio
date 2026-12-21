@@ -1,13 +1,39 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { dashboardMessages, documentIds, type DocumentId } from "@/lib/documents";
+import { dashboardMessages, documentIds, type AvailableDocument, type DocumentId } from "@/lib/documents";
 import type { Locale } from "@/lib/i18n";
 
 export default function DocumentDashboard({ locale }: { locale: Locale }) {
   const [selected, setSelected] = useState<DocumentId | null>(null);
+  const [documents, setDocuments] = useState<AvailableDocument[] | null>(null);
+  const [error, setError] = useState<"session" | "unavailable" | null>(null);
   const detailHeading = useRef<HTMLHeadingElement>(null);
   const copy = dashboardMessages[locale];
+  const selectedDocument = documents?.find((document) => document.id === selected);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadDocuments() {
+      try {
+        const response = await fetch("/api/documents", { cache: "no-store", signal: controller.signal });
+        if (response.status === 401) {
+          setError("session");
+          return;
+        }
+        if (!response.ok) throw new Error("Document listing failed");
+        const result: { documents: AvailableDocument[] } = await response.json();
+        setDocuments(result.documents);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error("Could not load documents:", error);
+          setError("unavailable");
+        }
+      }
+    }
+    void loadDocuments();
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (selected) detailHeading.current?.focus();
@@ -43,10 +69,21 @@ export default function DocumentDashboard({ locale }: { locale: Locale }) {
         {selected && (
           <h2 id="document-detail-title" ref={detailHeading} tabIndex={-1}>{copy.documents[selected].title}</h2>
         )}
-        <p id="document-unavailable">{copy.unavailable}</p>
-        {selected && (
-          <button type="button" className="download-button" disabled aria-describedby="document-unavailable">{copy.download}</button>
-        )}
+        {error ? (
+          <p role="alert">{error === "session" ? copy.sessionEnded : copy.loadError}</p>
+        ) : !documents ? (
+          <p role="status">{copy.loading}</p>
+        ) : selected && !selectedDocument ? (
+          <p>{copy.unavailable}</p>
+        ) : selectedDocument ? (
+          <>
+            <p>{copy.documentLanguage}: {new Intl.DisplayNames([locale], { type: "language" }).of(selectedDocument.language) ?? selectedDocument.language}</p>
+            <div className="document-actions">
+              <a className="download-button" href={`/api/documents/${selectedDocument.id}?view=inline`} target="_blank" rel="noopener noreferrer">{copy.previewPdf}</a>
+              <a className="download-button" href={`/api/documents/${selectedDocument.id}`} download>{copy.download}</a>
+            </div>
+          </>
+        ) : null}
       </section>
 
       <section className="document-collection" aria-labelledby="collection-title">
@@ -56,8 +93,14 @@ export default function DocumentDashboard({ locale }: { locale: Locale }) {
           <p>{copy.collectionDescription}</p>
         </div>
         <div className="collection-actions">
-          <button type="button" className="download-button" disabled aria-describedby="document-unavailable">{copy.combinedPdf}</button>
-          <button type="button" className="download-button" disabled aria-describedby="document-unavailable">{copy.zip}</button>
+          {documents?.length === documentIds.length ? (
+            <>
+              <a className="download-button" href="/api/documents/combined" download>{copy.combinedPdf}</a>
+              <a className="download-button" href="/api/documents/zip" download>{copy.zip}</a>
+            </>
+          ) : (
+            <p>{!documents ? (error === "session" ? copy.sessionEnded : error ? copy.loadError : copy.loading) : copy.bundleUnavailable}</p>
+          )}
         </div>
       </section>
       <p className="document-language-notice">{copy.languageNotice}</p>

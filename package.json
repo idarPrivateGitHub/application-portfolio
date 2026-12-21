@@ -7,12 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:documents": "node --test tests/document-routes.test.mjs",
     "invitation:create": "node --env-file=.env.local scripts/create-invitation.mjs",
     "invitation:revoke": "node --env-file=.env.local scripts/revoke-invitation.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",
+    "jszip": "^3.10.2",
     "next": "16.4.5",
+    "pdf-lib": "^1.17.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

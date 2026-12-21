@@ -61,15 +61,62 @@ production host before deploying. Keep the Supabase service role key server-only
 The SQL tables have row-level security enabled and no anonymous/authenticated
 access. Admin scripts intentionally require the service role key locally.
 
+## Private document storage
+
+The document routes require a **private** Supabase Storage bucket named
+`application-documents`. Create it in Storage with the public setting disabled,
+an `application/pdf` allowed MIME type, and a 10 MB per-file limit. Do not add
+anonymous or authenticated access policies, and never enable public access.
+The server checks that the bucket is private before listing or retrieving files;
+however, a public bucket can expose files directly outside the application.
+
+First use four **synthetic test PDFs**, not personal documents. Upload one PDF
+per category to the bucket root, named as below. The two- or three-letter lowercase
+language code identifies each document's actual language, not the interface language.
+
+```text
+cv.de.pdf
+diploma.de.pdf
+transcript.de.pdf
+references.de.pdf
+```
+
+For example, `cv.en.pdf` indicates an English CV. Use only one file per
+category: remove the previous file before changing its language code. Combine
+multiple pages or related references into the category PDF before uploading.
+Only the four named categories are served by the application; do not put other
+files in the bucket. PDF files must be valid and not password-protected for
+the combined PDF to work.
+
+After uploading synthetic files, sign in with a new invitation and check each
+preview, each individual download, the combined PDF, and the ZIP. Sign out
+and check that the direct URLs refuse access. Also test an expired or revoked
+invitation/session in Supabase before adding real files. An active user can
+copy and redistribute documents; invitations cannot prevent this.
+
+The combined PDF and ZIP are assembled from the four current files on each
+request and are available only when all four categories exist. The ZIP keeps
+the original PDFs; combining PDFs does not preserve their digital signatures
+as signatures of the merged document. Files are returned through the server,
+not public URLs. Each request checks the session and prevents caching.
+
+Before deploying, confirm your hosting provider allows responses large enough
+for your files and combined downloads. Some serverless hosts impose response
+size limits below the 10 MB per-file bucket limit. Preview support depends on
+the visitor's browser. Test your actual deployment before inviting companies.
+
 ## Commands
 
 ```bash
 npm run lint
 npm run build
+npm run test:documents
 npm start
 ```
 
 `npm start` serves the production application after `npm run build`.
+`npm run test:documents` also requires a production build; it uses only local,
+synthetic PDFs and a mock Supabase server, never the configured project.
 
 ## Structure
 
@@ -81,7 +128,9 @@ npm start
 - `src/components/document-dashboard.tsx`: document category selection and bundle preview.
 - `src/lib/documents.ts`: typed document categories and dashboard translations.
 - `src/lib/access.ts`: server-only Supabase access and token hashing.
+- `src/lib/private-documents.ts`: private bucket and session checks.
 - `src/app/api/access/`: invitation redemption and session logout endpoints.
+- `src/app/api/documents/`: authenticated listing, previews, and downloads.
 - `supabase/migrations/`: private invitation, session, and attempt-limit tables.
 - `scripts/`: local-only invitation creation and revocation commands.
 - `public/`: public assets only.
@@ -92,11 +141,11 @@ The welcome experience and five-language interface (German, English, Italian,
 Russian, Serbian) are implemented. The invitation gate and its Supabase-backed
 one-time code/session lifecycle are implemented, but require the setup above.
 The authenticated dashboard includes CV, diploma, transcript, and work reference
-cards. No document files or download endpoints have been added yet; individual
-PDF and combined PDF/ZIP buttons remain disabled. Add document storage and
-authorized download endpoints before uploading any personal files. The
-interface language does not imply document translation. Translations are
-initial drafts for review before launch.
+cards, protected PDF previews/downloads, and combined PDF/ZIP downloads. Set up
+the private bucket and test with synthetic files before adding any personal
+documents. Real Supabase storage and the deployed hosting configuration still
+need end-to-end testing. The interface language does not imply document
+translation. Translations are initial drafts for review before launch.
 
 Animations respect reduced-motion settings. Language choices are keyboard
 accessible, and screen transitions move focus to the new heading.

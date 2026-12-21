@@ -21,11 +21,14 @@ function requiredEnv(name: string): string {
   return value;
 }
 
-function supabaseAdmin() {
+export function supabaseAdmin() {
   return createClient(
     requiredEnv("SUPABASE_URL"),
     requiredEnv("SUPABASE_SERVICE_ROLE_KEY"),
-    { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } },
+    {
+      auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+      global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
+    },
   );
 }
 
