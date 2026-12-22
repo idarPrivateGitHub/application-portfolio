@@ -94,6 +94,10 @@ h1:focus { outline: none; }
 .invitation-form input { width: 100%; min-height: 52px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--foreground); padding: 13px 15px; font: 14px "Courier New", monospace; }
 .invitation-form input::placeholder { color: var(--muted); opacity: .8; font: 13px Arial, Helvetica, sans-serif; }
 .invitation-form .primary-button { margin-top: 8px; }
+.invitation-request { max-width: 460px; margin-top: 32px; border-top: 1px solid var(--border); padding-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.invitation-request p { margin: 0 0 10px; }
+.invitation-request a { color: var(--accent); text-underline-offset: 4px; }
+.request-link { display: inline-flex; min-height: 44px; align-items: center; font-weight: bold; }
 .primary-button:disabled { cursor: progress; opacity: .75; }
 .access-error { max-width: 460px; border-left: 2px solid #a33838; color: #842e2e; background: #fff3f0; padding: 12px 15px; font-size: 13px; line-height: 1.6; }
 .portfolio-shell[data-theme="christmas"] .access-error { border-color: #773b45; color: #642b35; background: #fff3f0; }

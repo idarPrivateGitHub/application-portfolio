@@ -14,10 +14,12 @@ export default function Onboarding({
   initiallyAuthorized,
   hasSessionCookie = false,
   accessUnavailable = false,
+  contactEmail,
 }: {
   initiallyAuthorized: boolean;
   hasSessionCookie?: boolean;
   accessUnavailable?: boolean;
+  contactEmail?: string;
 }) {
   const [authorized, setAuthorized] = useState(initiallyAuthorized);
   const [sessionUncertain, setSessionUncertain] = useState(false);
@@ -265,6 +267,15 @@ export default function Onboarding({
                     {submitting ? copy.invitationSubmitting : copy.invitationSubmit}<span aria-hidden="true">↗</span>
                   </button>
                 </form>
+                <div className="invitation-request">
+                  <p>{copy.requestDescription}</p>
+                  {contactEmail ? (
+                    <>
+                      <a className="request-link" href={`mailto:${contactEmail}?subject=${encodeURIComponent(copy.requestSubject)}&body=${encodeURIComponent(copy.requestBody)}`}>{copy.requestInvitation}</a>
+                      <p>{copy.emailFallback} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+                    </>
+                  ) : <p>{copy.requestUnavailable}</p>}
+                </div>
                 <button className="text-button" onClick={() => navigateTo("language")} disabled={submitting}>← {copy.changeLanguage}</button>
               </>
             )}

@@ -24,6 +24,12 @@ type Copy = {
   invitationPlaceholder: string;
   invitationSubmit: string;
   invitationSubmitting: string;
+  requestDescription: string;
+  requestInvitation: string;
+  requestSubject: string;
+  requestBody: string;
+  emailFallback: string;
+  requestUnavailable: string;
   invalidInvitation: string;
   accessUnavailable: string;
   tooManyAttempts: string;
@@ -54,6 +60,12 @@ export const messages: Record<Locale, Copy> = {
     invitationPlaceholder: "Paste your invitation code",
     invitationSubmit: "Continue securely",
     invitationSubmitting: "Checking code…",
+    requestDescription: "Don't have a code? Request an invitation by email. Requests are reviewed personally.",
+    requestInvitation: "Request an invitation",
+    requestSubject: "Request for an application portfolio invitation",
+    requestBody: "Hello,\n\nI would like to request an invitation to your application portfolio.\n\nName:\nCompany:\nReason for the request:\n\nKind regards,",
+    emailFallback: "If your email app doesn't open, write to:",
+    requestUnavailable: "Email requests are not configured yet. Please contact the applicant through your existing communication channel.",
     invalidInvitation: "That code is invalid, expired, already used, or revoked. Please check it or request a new invitation.",
     accessUnavailable: "Private access is temporarily unavailable. Please try again later.",
     tooManyAttempts: "Too many attempts. Please wait 15 minutes before trying again.",
@@ -82,6 +94,12 @@ export const messages: Record<Locale, Copy> = {
     invitationPlaceholder: "Einladungscode einfügen",
     invitationSubmit: "Sicher fortfahren",
     invitationSubmitting: "Code wird geprüft …",
+    requestDescription: "Sie haben keinen Code? Fordern Sie eine Einladung per E-Mail an. Anfragen werden persönlich geprüft.",
+    requestInvitation: "Einladung anfragen",
+    requestSubject: "Anfrage für eine Einladung zum Bewerbungsportfolio",
+    requestBody: "Guten Tag,\n\nich möchte eine Einladung zu Ihrem Bewerbungsportfolio anfragen.\n\nName:\nUnternehmen:\nGrund der Anfrage:\n\nMit freundlichen Grüßen",
+    emailFallback: "Falls sich Ihr E-Mail-Programm nicht öffnet, schreiben Sie an:",
+    requestUnavailable: "E-Mail-Anfragen sind noch nicht eingerichtet. Bitte kontaktieren Sie den Bewerber über Ihren bisherigen Kommunikationskanal.",
     invalidInvitation: "Der Code ist ungültig, abgelaufen, bereits verwendet oder widerrufen. Bitte prüfen Sie ihn oder bitten Sie um eine neue Einladung.",
     accessUnavailable: "Der private Zugang ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
     tooManyAttempts: "Zu viele Versuche. Bitte warten Sie 15 Minuten, bevor Sie es erneut versuchen.",
@@ -110,6 +128,12 @@ export const messages: Record<Locale, Copy> = {
     invitationPlaceholder: "Incollate il codice d'invito",
     invitationSubmit: "Continua in sicurezza",
     invitationSubmitting: "Verifica del codice…",
+    requestDescription: "Non avete un codice? Richiedete un invito via email. Le richieste vengono esaminate personalmente.",
+    requestInvitation: "Richiedi un invito",
+    requestSubject: "Richiesta di invito al portfolio di candidatura",
+    requestBody: "Buongiorno,\n\ndesidero richiedere un invito al vostro portfolio di candidatura.\n\nNome:\nAzienda:\nMotivo della richiesta:\n\nCordiali saluti",
+    emailFallback: "Se il programma email non si apre, scrivete a:",
+    requestUnavailable: "Le richieste via email non sono ancora configurate. Contattate il candidato tramite il vostro canale di comunicazione abituale.",
     invalidInvitation: "Il codice non è valido, è scaduto, è già stato usato o è stato revocato. Controllatelo o chiedete un nuovo invito.",
     accessUnavailable: "L'accesso privato non è temporaneamente disponibile. Riprova più tardi.",
     tooManyAttempts: "Troppi tentativi. Attendi 15 minuti prima di riprovare.",
@@ -138,6 +162,12 @@ export const messages: Record<Locale, Copy> = {
     invitationPlaceholder: "Вставьте код приглашения",
     invitationSubmit: "Продолжить безопасно",
     invitationSubmitting: "Проверка кода…",
+    requestDescription: "Нет кода? Запросите приглашение по электронной почте. Запросы рассматриваются лично.",
+    requestInvitation: "Запросить приглашение",
+    requestSubject: "Запрос приглашения в портфолио кандидата",
+    requestBody: "Здравствуйте!\n\nЯ хотел(а) бы запросить приглашение в ваше портфолио кандидата.\n\nИмя:\nКомпания:\nПричина запроса:\n\nС уважением,",
+    emailFallback: "Если почтовое приложение не открылось, напишите по адресу:",
+    requestUnavailable: "Запросы по электронной почте ещё не настроены. Свяжитесь с кандидатом по привычному каналу связи.",
     invalidInvitation: "Код недействителен, истёк, уже использован или отозван. Проверьте его или запросите новое приглашение.",
     accessUnavailable: "Закрытый доступ временно недоступен. Попробуйте позже.",
     tooManyAttempts: "Слишком много попыток. Подождите 15 минут и попробуйте снова.",
@@ -166,6 +196,12 @@ export const messages: Record<Locale, Copy> = {
     invitationPlaceholder: "Nalepite kod pozivnice",
     invitationSubmit: "Nastavite bezbedno",
     invitationSubmitting: "Provera koda…",
+    requestDescription: "Nemate kod? Zatražite pozivnicu putem e-pošte. Zahtevi se pregledaju lično.",
+    requestInvitation: "Zatražite pozivnicu",
+    requestSubject: "Zahtev za pozivnicu za portfolio",
+    requestBody: "Poštovani,\n\nželim da zatražim pozivnicu za Vaš portfolio.\n\nIme:\nKompanija:\nRazlog zahteva:\n\nSrdačan pozdrav,",
+    emailFallback: "Ako se program za e-poštu ne otvori, pišite na:",
+    requestUnavailable: "Zahtevi putem e-pošte još nisu podešeni. Kontaktirajte kandidata putem uobičajenog kanala komunikacije.",
     invalidInvitation: "Kod nije važeći, istekao je, već je iskorišćen ili je opozvan. Proverite ga ili zatražite novu pozivnicu.",
     accessUnavailable: "Privatni pristup trenutno nije dostupan. Pokušajte ponovo kasnije.",
     tooManyAttempts: "Previše pokušaja. Sačekajte 15 minuta pre ponovnog pokušaja.",

@@ -48,6 +48,13 @@ put real documents in this repository or its `public/` directory.
    `npm run invitation:revoke` (PowerShell: `npm.cmd run invitation:revoke`),
    then enter its invitation ID when prompted.
 
+To offer an email request link on the invitation screen, set `CONTACT_EMAIL` in
+`.env.local` and restart the server. **This address is public**: every visitor
+can see it. Use a public-facing address you are comfortable sharing. The link
+opens the visitor's email application; it does not send an email automatically
+or issue a code. Review requests and send codes manually. When the setting is
+absent or invalid, the page displays a contact-unavailable message instead.
+
 An invitation is valid for seven days and can be redeemed once. It creates a
 24-hour HTTP-only session. Logout revokes that session; revoking the invitation
 also invalidates its sessions. Invitation codes and session tokens are stored
@@ -111,6 +118,39 @@ Before deploying, confirm your hosting provider allows responses large enough
 for your files and combined downloads. Some serverless hosts impose response
 size limits below the 10 MB per-file bucket limit. Preview support depends on
 the visitor's browser. Test your actual deployment before inviting companies.
+
+## Vercel deployment and testing
+
+The existing database migration only needs to be applied when setting up a new
+Supabase project; do not rerun it on a project already configured for this app.
+In Vercel, import the private GitHub repository as a Next.js project. Configure
+`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RATE_LIMIT_SECRET`, and the public
+`CONTACT_EMAIL` for the intended environment using the project settings; keep
+the service key and rate-limit secret private. Redeploy after changing variables.
+Restrict preview deployments or avoid putting production secrets in them.
+Public deployment URLs are accessible to anyone who knows them; document
+endpoints still require a valid session.
+
+**Deployment is not yet verified for real documents.** Vercel documents a
+4.5 MB limit for non-streamed function responses (streamed responses are
+exempt, subject to execution limits). This is lower than our 10 MB per-file
+storage limit, and combined files can be larger still. Test the actual
+deployed routes with realistic synthetic file sizes and verify downloaded
+contents before relying on them; use a different verified hosting/storage
+approach if any responses fail. See
+[Vercel Function limits](https://vercel.com/docs/functions/limitations).
+For rate limiting, Vercel documents `x-real-ip` as identical to its
+`x-forwarded-for` header; review its
+[header and proxy behavior](https://vercel.com/docs/headers/request-headers)
+and verify the deployed configuration, especially if using an external proxy.
+
+Before uploading personal documents or inviting testers, use synthetic PDFs
+in the private bucket and check the production HTTPS site: request an invitation
+by email, redeem a fresh code once, refresh, sign out, test revocation, and
+confirm unauthenticated direct requests are denied. Preview and download each
+of the four PDFs and both combined files, and verify their contents and sizes.
+Confirm the bucket is private. A private bucket and invitation checks cannot
+prevent a recipient from sharing downloaded files.
 
 ## Commands
 

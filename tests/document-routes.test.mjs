@@ -141,15 +141,19 @@ test("authorized listing, preview and download return private responses", async 
   assert.deepEqual((await listing.json()).documents, ids.map((id) => ({ id, language: "de" })));
   assert.match(listing.headers.get("cache-control"), /no-store/);
 
-  const preview = await fetch(appUrl + "/api/documents/cv?view=inline", { headers: sessionHeaders });
-  assert.equal(preview.status, 200);
-  assert.match(preview.headers.get("content-disposition"), /^inline/);
-  assert.equal(preview.headers.get("content-type"), "application/pdf");
-  assert.match(preview.headers.get("x-content-type-options"), /nosniff/);
-  assert.deepEqual(Buffer.from(await preview.arrayBuffer()), files.get("cv.de.pdf"));
-
-  const download = await fetch(appUrl + "/api/documents/cv", { headers: sessionHeaders });
-  assert.match(download.headers.get("content-disposition"), /^attachment/);
+  for (const id of ids) {
+    const preview = await fetch(`${appUrl}/api/documents/${id}?view=inline`, { headers: sessionHeaders });
+    assert.equal(preview.status, 200);
+    assert.match(preview.headers.get("content-disposition"), /^inline/);
+    assert.equal(preview.headers.get("content-type"), "application/pdf");
+    assert.match(preview.headers.get("cache-control"), /no-store/);
+    assert.match(preview.headers.get("x-content-type-options"), /nosniff/);
+    assert.deepEqual(Buffer.from(await preview.arrayBuffer()), files.get(`${id}.de.pdf`));
+    const download = await fetch(`${appUrl}/api/documents/${id}`, { headers: sessionHeaders });
+    assert.equal(download.status, 200);
+    assert.match(download.headers.get("content-disposition"), /^attachment/);
+    assert.deepEqual(Buffer.from(await download.arrayBuffer()), files.get(`${id}.de.pdf`));
+  }
   assert.equal((await fetch(appUrl + "/api/documents/unknown", { headers: sessionHeaders })).status, 404);
 });
 
