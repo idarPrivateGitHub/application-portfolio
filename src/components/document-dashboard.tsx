@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { dashboardMessages, documentIds, type AvailableDocument, type DocumentId } from "@/lib/documents";
 import type { Locale } from "@/lib/i18n";
 
-export default function DocumentDashboard({ locale }: { locale: Locale }) {
+export default function DocumentDashboard({
+  locale,
+  onSessionEnded,
+}: {
+  locale: Locale;
+  onSessionEnded: () => void;
+}) {
   const [selected, setSelected] = useState<DocumentId | null>(null);
   const [documents, setDocuments] = useState<AvailableDocument[] | null>(null);
   const [error, setError] = useState<"session" | "unavailable" | null>(null);
@@ -17,8 +23,10 @@ export default function DocumentDashboard({ locale }: { locale: Locale }) {
     async function loadDocuments() {
       try {
         const response = await fetch("/api/documents", { cache: "no-store", signal: controller.signal });
+        if (controller.signal.aborted) return;
         if (response.status === 401) {
           setError("session");
+          onSessionEnded();
           return;
         }
         if (!response.ok) throw new Error("Document listing failed");
@@ -33,7 +41,7 @@ export default function DocumentDashboard({ locale }: { locale: Locale }) {
     }
     void loadDocuments();
     return () => controller.abort();
-  }, []);
+  }, [onSessionEnded]);
 
   useEffect(() => {
     if (selected) detailHeading.current?.focus();

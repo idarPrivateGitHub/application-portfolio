@@ -1,17 +1,11 @@
 import "server-only";
 
-import { cookies } from "next/headers";
-import { hashSecret, isSessionValid, SESSION_COOKIE, supabaseAdmin } from "@/lib/access";
+import { supabaseAdmin } from "@/lib/access";
 import { documentIds, type AvailableDocument } from "@/lib/documents";
 
 const BUCKET = "application-documents";
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const FILE_PATTERN = /^(cv|diploma|transcript|references)\.([a-z]{2,3})\.pdf$/;
-
-export async function hasDocumentAccess(): Promise<boolean> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  return token ? isSessionValid(hashSecret(token)) : false;
-}
 
 export async function listPrivateDocuments(): Promise<AvailableDocument[]> {
   const client = supabaseAdmin();

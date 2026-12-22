@@ -28,6 +28,8 @@ type Copy = {
   accessUnavailable: string;
   tooManyAttempts: string;
   sessionExpired: string;
+  accessActive: string;
+  accessUncertain: string;
   signOut: string;
   signingOut: string;
   changeLanguage: string;
@@ -56,6 +58,8 @@ export const messages: Record<Locale, Copy> = {
     accessUnavailable: "Private access is temporarily unavailable. Please try again later.",
     tooManyAttempts: "Too many attempts. Please wait 15 minutes before trying again.",
     sessionExpired: "Your session has expired or been revoked. Request a new invitation code to continue.",
+    accessActive: "Private access active",
+    accessUncertain: "Unable to verify access",
     signOut: "Sign out",
     signingOut: "Signing out…",
     changeLanguage: "Change language",
@@ -82,6 +86,8 @@ export const messages: Record<Locale, Copy> = {
     accessUnavailable: "Der private Zugang ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
     tooManyAttempts: "Zu viele Versuche. Bitte warten Sie 15 Minuten, bevor Sie es erneut versuchen.",
     sessionExpired: "Ihre Sitzung ist abgelaufen oder wurde widerrufen. Bitte fordern Sie einen neuen Einladungscode an.",
+    accessActive: "Privater Zugang aktiv",
+    accessUncertain: "Zugang kann nicht überprüft werden",
     signOut: "Abmelden",
     signingOut: "Abmeldung …",
     changeLanguage: "Sprache ändern",
@@ -108,6 +114,8 @@ export const messages: Record<Locale, Copy> = {
     accessUnavailable: "L'accesso privato non è temporaneamente disponibile. Riprova più tardi.",
     tooManyAttempts: "Troppi tentativi. Attendi 15 minuti prima di riprovare.",
     sessionExpired: "La sessione è scaduta o è stata revocata. Richiedi un nuovo codice d'invito per continuare.",
+    accessActive: "Accesso privato attivo",
+    accessUncertain: "Impossibile verificare l'accesso",
     signOut: "Esci",
     signingOut: "Disconnessione…",
     changeLanguage: "Cambia lingua",
@@ -134,6 +142,8 @@ export const messages: Record<Locale, Copy> = {
     accessUnavailable: "Закрытый доступ временно недоступен. Попробуйте позже.",
     tooManyAttempts: "Слишком много попыток. Подождите 15 минут и попробуйте снова.",
     sessionExpired: "Срок действия сеанса истёк или он был отозван. Запросите новый код приглашения.",
+    accessActive: "Закрытый доступ активен",
+    accessUncertain: "Не удалось проверить доступ",
     signOut: "Выйти",
     signingOut: "Выполняется выход…",
     changeLanguage: "Изменить язык",
@@ -160,6 +170,8 @@ export const messages: Record<Locale, Copy> = {
     accessUnavailable: "Privatni pristup trenutno nije dostupan. Pokušajte ponovo kasnije.",
     tooManyAttempts: "Previše pokušaja. Sačekajte 15 minuta pre ponovnog pokušaja.",
     sessionExpired: "Sesija je istekla ili je opozvana. Zatražite novi kod pozivnice da biste nastavili.",
+    accessActive: "Privatni pristup je aktivan",
+    accessUncertain: "Pristup nije moguće proveriti",
     signOut: "Odjavite se",
     signingOut: "Odjavljivanje…",
     changeLanguage: "Promeni jezik",

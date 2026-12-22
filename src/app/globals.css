@@ -52,7 +52,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .brand { display: flex; align-items: center; gap: 15px; font-size: 12px; letter-spacing: .05em; }
 .brand-mark { font-family: Georgia, "Times New Roman", serif; font-size: 30px; letter-spacing: -.08em; color: var(--accent); }
 .header-note { color: var(--muted); font-size: 11px; letter-spacing: .2em; }
-.header-controls { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+.portfolio-header { flex-wrap: wrap; }
+.header-controls { display: flex; align-items: center; justify-content: flex-end; gap: 18px; flex-wrap: wrap; margin-left: auto; max-width: 100%; }
+.session-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.session-status { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 9px 13px; font-size: 12px; }
+.session-status-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: currentColor; }
+.session-signout { min-height: 44px; padding: 8px 0; color: var(--accent); background: none; border: 0; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.session-signout:disabled, .text-button:disabled, .language-button:disabled { cursor: progress; opacity: .75; }
 .theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; color: var(--tree); background: var(--surface); transition: background 180ms, border-color 180ms; }
 .theme-toggle:hover { background: var(--surface-hover); border-color: var(--accent); }
 .theme-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-hover); }
@@ -127,6 +133,8 @@ h1:focus { outline: none; }
 
 @media (max-width: 600px) {
   .portfolio-header { padding: 24px; }
+  .header-controls { gap: 12px; }
+  .session-controls { width: 100%; justify-content: flex-end; }
   .onboarding-main { padding: 40px 24px; }
   .ambient-orbit { right: -420px; }
   .portfolio-footer { padding: 24px; align-items: flex-start; flex-direction: column; gap: 16px; }

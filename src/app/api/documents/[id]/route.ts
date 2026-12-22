@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { PDFDocument } from "pdf-lib";
 import JSZip from "jszip";
 import { documentIds } from "@/lib/documents";
-import { hasDocumentAccess, listPrivateDocuments, readPrivateDocument } from "@/lib/private-documents";
+import { hasActiveSession } from "@/lib/access";
+import { listPrivateDocuments, readPrivateDocument } from "@/lib/private-documents";
 
 const headers = {
   "Cache-Control": "private, no-store",
@@ -19,7 +20,7 @@ function errorResponse(error: string, status: number) {
 export async function GET(request: Request, context: RouteContext<"/api/documents/[id]">) {
   await connection();
   try {
-    if (!await hasDocumentAccess()) return errorResponse("unauthorized", 401);
+    if (!await hasActiveSession()) return errorResponse("unauthorized", 401);
 
     const { id } = await context.params;
     if (![...documentIds, "combined", "zip"].some((allowed) => allowed === id)) {

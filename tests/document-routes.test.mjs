@@ -10,6 +10,7 @@ const ids = ["cv", "diploma", "transcript", "references"];
 const files = new Map();
 let bucketPublic = false;
 let sessionValid = true;
+let sessionFailure = false;
 let backendFailure = false;
 let backend;
 let app;
@@ -39,7 +40,7 @@ before(async () => {
     const path = new URL(request.url, "http://localhost").pathname;
     requests.push(path);
     if (path === "/rest/v1/rpc/validate_portfolio_session") {
-      return json(response, sessionValid);
+      return sessionFailure ? json(response, { message: "Unavailable" }, 503) : json(response, sessionValid);
     }
     if (path === "/storage/v1/bucket/application-documents") {
       return backendFailure
@@ -112,6 +113,26 @@ test("unauthenticated and revoked requests never access storage", async () => {
   assert.equal((await fetch(appUrl + "/api/documents/zip", { headers: sessionHeaders })).status, 401);
   assert.equal(requests.some((path) => path.startsWith("/storage/")), false);
   sessionValid = true;
+});
+
+test("session status distinguishes active, revoked, and unavailable sessions", async () => {
+  let response = await fetch(appUrl + "/api/access/session");
+  assert.equal(response.status, 401);
+  assert.match(response.headers.get("cache-control"), /no-store/);
+
+  response = await fetch(appUrl + "/api/access/session", { headers: sessionHeaders });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { authenticated: true });
+
+  sessionValid = false;
+  response = await fetch(appUrl + "/api/access/session", { headers: sessionHeaders });
+  assert.equal(response.status, 401);
+  sessionValid = true;
+
+  sessionFailure = true;
+  response = await fetch(appUrl + "/api/access/session", { headers: sessionHeaders });
+  assert.equal(response.status, 503);
+  sessionFailure = false;
 });
 
 test("authorized listing, preview and download return private responses", async () => {

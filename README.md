@@ -56,6 +56,13 @@ limited to five per client address per 15 minutes. Generate the rate-limit
 secret with at least 32 random bytes, and keep it identical across deployed
 instances.
 
+The header shows the session status and sign-out control throughout the
+onboarding flow. Returning to the language screen does not require the
+one-time code again. Session status is checked periodically and when the page
+regains focus; expired or revoked sessions return to the invitation screen.
+If the check fails due to a connection problem, the header says access could
+not be verified rather than claiming it is active.
+
 Apply the migration and configure the same environment variables in the
 production host before deploying. Keep the Supabase service role key server-only.
 The SQL tables have row-level security enabled and no anonymous/authenticated

@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHash, createHmac } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
 
 export const SESSION_COOKIE = process.env.NODE_ENV === "production"
   ? "__Host-portfolio_session"
@@ -76,6 +77,11 @@ export async function isSessionValid(sessionHash: string): Promise<boolean> {
   });
   if (error) throw error;
   return data === true;
+}
+
+export async function hasActiveSession(): Promise<boolean> {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return token ? isSessionValid(hashSecret(token)) : false;
 }
 
 export async function revokeSession(sessionHash: string) {
